@@ -1,0 +1,15 @@
+{
+  "kotlin.languageServer.enabled": true,
+  "kotlin.compiler.jvm.target": "17",
+  "kotlin.linting.enabled": true,
+  "kotlin.completion.snippets.enabled": true,
+  "files.exclude": {
+    "**/.gradle": true,
+    "**/build": true
+  },
+  "[kotlin]": {
+    "editor.defaultFormatter": "mathiasfrohlich.Kotlin",
+    "editor.formatOnSave": true,
+    "editor.suggest.insertMode": "replace"
+  }
+}
