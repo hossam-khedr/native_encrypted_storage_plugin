@@ -230,13 +230,7 @@ Returns all stored keys.
 final keys = await storage.getAllKeys();
 ```
 
-#### `getEncryptedValue({required String key})`
-Returns the raw encrypted value (Base64). Useful for debugging.
 
-```dart
-final encrypted = await storage.getEncryptedValue(key: 'api_key');
-print(encrypted); // "kJ8fH2x9Abc123..."
-```
 
 ## 🆚 Comparison with Other Solutions
 

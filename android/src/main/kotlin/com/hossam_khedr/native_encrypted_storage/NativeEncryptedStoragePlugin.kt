@@ -81,15 +81,7 @@ class NativeEncryptedStoragePlugin : FlutterPlugin, MethodCallHandler {
                     val keys = getAllKeys()
                     result.success(keys)
                 }
-                "getEncryptedValue" ->{
-                    val key = call.argument<String>("key")
-                    if (key == null){
-                        result.error("INVALID_ARGUMENT", "key required", null)
-                        return
-                    }
-                    val encryptedValue = getEncryptedValue(key)
-                    result.success(encryptedValue)
-                }
+
                 else -> {
                     result.notImplemented()
                 }
@@ -157,10 +149,7 @@ class NativeEncryptedStoragePlugin : FlutterPlugin, MethodCallHandler {
         return prefs.all.keys.toList()
     }
 
-    private fun getEncryptedValue(key: String): String?{
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        return prefs.getString(key, null)
-    }
+
 
     // Keystore methods
 

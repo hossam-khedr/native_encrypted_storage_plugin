@@ -2,6 +2,11 @@ import 'package:flutter/services.dart';
 import 'package:native_encrypted_storage/src/native_encrypted_storage_exception.dart';
 
 class NativeEncryptedStorage {
+  NativeEncryptedStorage._internal();
+  static final NativeEncryptedStorage getInstance =
+      NativeEncryptedStorage._internal();
+  factory NativeEncryptedStorage() => getInstance;
+
   static const MethodChannel _channel =
       MethodChannel('native_encrypted_storage/native');
 
@@ -81,24 +86,6 @@ class NativeEncryptedStorage {
     } on PlatformException catch (e) {
       throw NativeEncryptedStorageException(
         'Failed to get keys: ${e.message}',
-        code: e.code,
-      );
-    } catch (e) {
-      throw NativeEncryptedStorageException('Unexpected error: $e');
-    }
-  }
-
-  /// Get the raw encrypted value (Base64) for a key
-  /// This shows what is actually stored in SharedPreferences
-  Future<String?> getEncryptedValue({required String key}) async {
-    try {
-      final result = await _channel.invokeMethod<String>('getEncryptedValue', {
-        'key': key,
-      });
-      return result;
-    } on PlatformException catch (e) {
-      throw NativeEncryptedStorageException(
-        'Failed to get encrypted value: ${e.message}',
         code: e.code,
       );
     } catch (e) {

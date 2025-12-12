@@ -1,40 +1,40 @@
-
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:native_encrypted_storage/native_encrypted_storage.dart';
 
-void main(){
+void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const MethodChannel channel = MethodChannel('native_encrypted_storage/native');
-  final storage  = NativeEncryptedStorage();
+  const MethodChannel channel =
+      MethodChannel('native_encrypted_storage/native');
+  final storage = NativeEncryptedStorage.getInstance;
 
-  setUp((){
+  setUp(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(channel, (MethodCall methodCall)async{
-          switch(methodCall.method){
-            case 'write':
-              return true;
-            case 'read':
-              final key = methodCall.arguments['key'];
-              if (key == 'test_key') {
-                return 'test_value';
-              }
-              return null;
-            case 'delete':
-              return true;
-            case 'deleteAll':
-              return true;
-            case 'containsKey':
-              final key = methodCall.arguments['key'];
-              return key == 'test_key';
-            case 'getAllKeys':
-              return ['test_key', 'another_key'];
-            default:
-              return null;
+        .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
+      switch (methodCall.method) {
+        case 'write':
+          return true;
+        case 'read':
+          final key = methodCall.arguments['key'];
+          if (key == 'test_key') {
+            return 'test_value';
           }
+          return null;
+        case 'delete':
+          return true;
+        case 'deleteAll':
+          return true;
+        case 'containsKey':
+          final key = methodCall.arguments['key'];
+          return key == 'test_key';
+        case 'getAllKeys':
+          return ['test_key', 'another_key'];
+        default:
+          return null;
+      }
     });
   });
-  tearDown((){
+  tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, null);
   });
@@ -42,7 +42,7 @@ void main(){
   group('NativeEncryptedStorage Tests', () {
     test('write should complete without error', () async {
       expect(
-            () async => await storage.write(key: 'test_key', value: 'test_value'),
+        () async => await storage.write(key: 'test_key', value: 'test_value'),
         returnsNormally,
       );
     });
@@ -59,14 +59,14 @@ void main(){
 
     test('delete should complete without error', () async {
       expect(
-            () async => await storage.delete(key: 'test_key'),
+        () async => await storage.delete(key: 'test_key'),
         returnsNormally,
       );
     });
 
     test('deleteAll should complete without error', () async {
       expect(
-            () async => await storage.deleteAll(),
+        () async => await storage.deleteAll(),
         returnsNormally,
       );
     });
@@ -90,4 +90,3 @@ void main(){
     });
   });
 }
-
